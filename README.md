@@ -39,7 +39,7 @@ Use `127.0.0.1`, not `localhost`: the app listens only on 127.0.0.1.
 
 ## Marketing skill for Grok Bot
 
-`skills/hireanything-marketing/` turns Grok Bot into a marketing manager for HireAnything: live trend research, platform-specific posts, posters and videos drawn on this computer, a content calendar, X posts sent to this app for approval, and analytics from real numbers only. Start with its `SETUP.md`. The tools behind it are `node bin/mkt.mjs` (run with no arguments for help). A finished sample campaign with 6 posters and 2 videos is in `skills/hireanything-marketing/examples/sample-campaign/`.
+`skills/hireanything-marketing/` turns Grok Bot into a marketing manager for HireAnything: live trend research, platform-specific posts, posters and videos drawn on this computer, a content calendar, X posts sent to this app for approval, and analytics from real numbers only. Setup and a map of its files are in [its README](skills/hireanything-marketing/README.md). The tools behind it are `node bin/mkt.mjs` (run with no arguments for help). A finished sample campaign with 6 posters and 2 videos is in `skills/hireanything-marketing/examples/sample-campaign/`.
 
 ## Where things are
 
