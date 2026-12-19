@@ -1,0 +1,23 @@
+1
+00:00:00,000 --> 00:00:03,000
+Four checks before you pay any party hire deposit.
+
+2
+00:00:03,000 --> 00:00:06,000
+One. Bouncy castle? Ask for the PIPA tag.
+
+3
+00:00:06,000 --> 00:00:09,000
+Two. Driver? Check the PHV or PSV licence.
+
+4
+00:00:09,000 --> 00:00:12,000
+Three. Anything with gas? Gas Safe registered.
+
+5
+00:00:12,000 --> 00:00:15,000
+Four. Read the cancellation terms before you pay.
+
+6
+00:00:15,000 --> 00:00:19,000
+On HireAnything, providers go through identity, licence and insurance checks.

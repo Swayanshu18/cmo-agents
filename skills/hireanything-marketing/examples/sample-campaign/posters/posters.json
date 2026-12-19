@@ -1,0 +1,60 @@
+[
+  {
+    "template": "photo",
+    "size": "portrait",
+    "photo": "photos/live-performance.jpg",
+    "eyebrow": "New Year's Eve",
+    "headline": "Booked the party. *Forgot the ride home?*",
+    "body": "Minibuses, coaches and chauffeurs from checked UK operators. Zero surge pricing on passenger transport.",
+    "cta": "Book your transport",
+    "out": "nye-ride-home-portrait.png"
+  },
+  {
+    "template": "photo",
+    "size": "x",
+    "photo": "photos/live-performance.jpg",
+    "eyebrow": "New Year's Eve",
+    "headline": "Booked the party. *Forgot the ride home?*",
+    "body": "Zero surge pricing on passenger transport. Always.",
+    "cta": "Book your transport",
+    "out": "nye-ride-home-x.png"
+  },
+  {
+    "template": "checklist",
+    "size": "square",
+    "eyebrow": "Before you pay a deposit",
+    "headline": "4 checks for any *party hire*",
+    "points": [
+      "Inflatables: a current *PIPA* tag",
+      "Drivers: *PHV or PSV* licence",
+      "Anything with gas: *Gas Safe* registered",
+      "Cancellation terms: read them *first*"
+    ],
+    "cta": "Find checked providers",
+    "out": "four-checks-square.png"
+  },
+  {
+    "template": "bold",
+    "size": "youtube",
+    "eyebrow": "New Year's Eve party hire",
+    "headline": "4 checks *before you pay* a deposit",
+    "out": "four-checks-thumb.png"
+  },
+  {
+    "template": "bold",
+    "size": "x",
+    "photo": "photos/storage-hire.jpg",
+    "headline": "January clear-out? *Skip, storage and trades* in one place.",
+    "cta": "See services",
+    "out": "january-sorted-x.png"
+  },
+  {
+    "template": "bold",
+    "size": "linkedin",
+    "photo": "photos/business-travel.jpg",
+    "eyebrow": "Event planning",
+    "headline": "Use AI for the plan. *Keep a person on the checks.*",
+    "body": "Licences, insurance, cancellation terms.",
+    "out": "ai-plans-linkedin.png"
+  }
+]

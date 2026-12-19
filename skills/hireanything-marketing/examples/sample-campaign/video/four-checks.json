@@ -1,0 +1,13 @@
+{
+  "size": "story",
+  "fps": 30,
+  "scenes": [
+    { "template": "bold", "eyebrow": "Before you pay a deposit", "headline": "4 checks for any *party hire*", "duration": 3, "say": "Four checks before you pay any party hire deposit." },
+    { "template": "bold", "eyebrow": "Check 1", "headline": "Bouncy castle? Ask for the *PIPA tag.*", "duration": 3, "say": "One. Bouncy castle? Ask for the PIPA tag." },
+    { "template": "photo", "photo": "photos/business-travel.jpg", "eyebrow": "Check 2", "headline": "Driver? Check the *PHV or PSV licence.*", "duration": 3, "say": "Two. Driver? Check the PHV or PSV licence." },
+    { "template": "photo", "photo": "photos/tradesperson.jpg", "eyebrow": "Check 3", "headline": "Gas involved? *Gas Safe registered.*", "duration": 3, "say": "Three. Anything with gas? Gas Safe registered." },
+    { "template": "bold", "eyebrow": "Check 4", "headline": "Read the *cancellation terms* first.", "duration": 3, "say": "Four. Read the cancellation terms before you pay." },
+    { "template": "end", "headline": "Providers on HireAnything go through *identity, licence and insurance checks.*", "cta": "Browse free", "duration": 4, "say": "On HireAnything, providers go through identity, licence and insurance checks." }
+  ],
+  "out": "four-checks.mp4"
+}

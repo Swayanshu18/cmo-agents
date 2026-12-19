@@ -1,0 +1,216 @@
+[
+  {
+    "date": "2026-12-21T12:30:00+00:00",
+    "platform": "x",
+    "type": "post",
+    "campaign": "New Year sorted",
+    "title": "NYE ride home",
+    "hook": "Booking the New Year's Eve minibus on the 30th is how you end up paying surge prices or walking home.",
+    "text": "Booking the New Year's Eve minibus on the 30th is how you end up paying surge prices or walking home.\n\nBook the ride home the same week you book the party. Passenger transport on HireAnything has zero surge pricing. Always.",
+    "hashtags": [],
+    "assets": [
+      "examples/sample-campaign/posters/nye-ride-home-x.png"
+    ],
+    "status": "draft",
+    "notes": "After approval: mkt to-x ID"
+  },
+  {
+    "date": "2026-12-23T08:00:00+00:00",
+    "platform": "x",
+    "type": "thread",
+    "campaign": "New Year sorted",
+    "title": "4 checks before a hire deposit",
+    "hook": "Hiring anything for a New Year's Eve party? 4 checks before you pay a deposit:",
+    "text": "Hiring anything for a New Year's Eve party? 4 checks before you pay a deposit:\n---\n2/ Bouncy castle or inflatable: ask for its PIPA test tag. No tag, no booking.\n---\n3/ Minibus, coach or chauffeur: the driver and operator need PHV or PSV licensing. Ask to see it.\n---\n4/ Anything involving gas, like a patio heater or a caterer's kit: make sure the person is Gas Safe registered.\n---\n5/ Read the cancellation terms before you pay, not after. On HireAnything they are on each listing, and providers go through identity, licence and insurance checks. hireanything.com",
+    "hashtags": [],
+    "assets": [
+      "examples/sample-campaign/posters/four-checks-square.png"
+    ],
+    "status": "draft",
+    "notes": "After approval: mkt to-x ID"
+  },
+  {
+    "date": "2026-12-27T10:00:00+00:00",
+    "platform": "x",
+    "type": "post",
+    "campaign": "New Year sorted",
+    "title": "January sorted",
+    "hook": "The January clear-out plan: skip Friday, tools Saturday, tradesperson Monday. The skip turns up Tuesday.",
+    "text": "The January clear-out plan: skip Friday, tools Saturday, tradesperson Monday. The skip turns up Tuesday.\n\nBook them in the right order, in one place. Skip hire, tool hire, trades and storage are all on HireAnything.",
+    "hashtags": [],
+    "assets": [
+      "examples/sample-campaign/posters/january-sorted-x.png"
+    ],
+    "status": "draft",
+    "notes": "After approval: mkt to-x ID"
+  },
+  {
+    "date": "2026-12-22T12:00:00+00:00",
+    "platform": "threads",
+    "type": "question",
+    "campaign": "New Year sorted",
+    "title": "Worst hire story",
+    "hook": "Honest question: what's the worst thing that's gone wrong with something you hired?",
+    "text": "Honest question: what's the worst thing that's gone wrong with something you hired?\n\nThe DJ who never showed. The minibus that went to the wrong postcode. The bouncy castle with no safety tag.\n\nTell us yours. We'll turn the most common ones into a checklist before New Year's Eve.",
+    "hashtags": [
+      "New Year's Eve"
+    ],
+    "assets": [],
+    "status": "draft",
+    "notes": "Manual posting (no API access set up)"
+  },
+  {
+    "date": "2026-12-26T11:00:00+00:00",
+    "platform": "threads",
+    "type": "post",
+    "campaign": "New Year sorted",
+    "title": "Boxing Day booking",
+    "hook": "Boxing Day plan: leftovers, the sofa, and quietly booking the New Year's Eve minibus before anyone else remembers.",
+    "text": "Boxing Day plan: leftovers, the sofa, and quietly booking the New Year's Eve minibus before anyone else remembers.\n\nWho's organising the ride home in your group this year? (If it's you: passenger transport on HireAnything has zero surge pricing.)",
+    "hashtags": [
+      "New Year's Eve"
+    ],
+    "assets": [],
+    "status": "draft",
+    "notes": "Manual posting (no API access set up)"
+  },
+  {
+    "date": "2026-12-21T08:30:00+00:00",
+    "platform": "linkedin",
+    "type": "thought leadership",
+    "campaign": "New Year sorted",
+    "title": "AI plans, people check",
+    "hook": "This month's tech launches are full of AI agents that plan, book and run things for you.",
+    "text": "This month's tech launches are full of AI agents that plan, book and run things for you.\n\nAsk one to organise a January team day and it will give you a decent plan in seconds: a venue, a coach, catering, a timetable.\n\nWhat it can't do is stand in a car park and check that the coach operator is licensed, that the caterer is insured, or that the venue's cancellation terms are what you think they are.\n\nThat part of planning hasn't changed. The checks are what stop a good plan turning into a bad day:\n\n- Is the transport operator PHV or PSV licensed?\n- Is everyone insured for what they're doing?\n- Are gas appliances handled by someone Gas Safe registered?\n- What happens to your money if they cancel?\n\nAt HireAnything, providers go through identity, licence and insurance checks, and each listing shows its cancellation terms before you book.\n\nUse AI for the plan. Keep a person on the checks.\n\nWhat's one thing you'd never let an AI book without checking yourself?",
+    "hashtags": [
+      "#EventPlanning",
+      "#AIAgents",
+      "#CorporateEvents"
+    ],
+    "assets": [
+      "examples/sample-campaign/posters/ai-plans-linkedin.png"
+    ],
+    "status": "draft",
+    "notes": "Manual posting (no API access set up)"
+  },
+  {
+    "date": "2026-12-23T08:30:00+00:00",
+    "platform": "linkedin",
+    "type": "how-to",
+    "campaign": "New Year sorted",
+    "title": "5 questions for a group travel operator",
+    "hook": "Booking group travel for a January kick-off? Ask the operator these five questions before you sign anything.",
+    "text": "Booking group travel for a January kick-off? Ask the operator these five questions before you sign anything.\n\n1. Are you PSV licensed (coaches and minibuses with 9+ seats) or PHV licensed (cars and smaller minibuses)?\n2. Is the price fixed, or does it change with demand on the day?\n3. Who is the named driver, and what happens if they're ill?\n4. What are the cancellation terms, in writing?\n5. Can you invoice the company, and do you accept bank transfer?\n\nIf any answer is vague, keep looking.\n\nOn HireAnything, passenger transport has zero surge pricing, cancellation terms are on each listing, operators go through licence and insurance checks, and larger corporate bookings can be paid by bank transfer.\n\nWhich question would you add?",
+    "hashtags": [
+      "#GroupTravel",
+      "#CorporateEvents",
+      "#EventPlanning"
+    ],
+    "assets": [],
+    "status": "draft",
+    "notes": "Manual posting (no API access set up)"
+  },
+  {
+    "date": "2026-12-22T18:00:00+00:00",
+    "platform": "instagram",
+    "type": "reel",
+    "campaign": "New Year sorted",
+    "title": "Reel: The ride home",
+    "hook": "The party's booked.",
+    "text": "The party's booked. The ride home? 👀\n\nNew Year's Eve is one of the busiest nights of the year for getting home. Book minibuses, coaches and chauffeurs from checked UK operators on HireAnything, with zero surge pricing on passenger transport. Always.\n\nLink in bio.",
+    "hashtags": [
+      "#HireAnything",
+      "#NewYearsEve",
+      "#NewYearsEveParty",
+      "#PartyPlanning",
+      "#MinibusHire",
+      "#UKEvents"
+    ],
+    "assets": [
+      "examples/sample-campaign/video/ride-home.mp4",
+      "examples/sample-campaign/video/ride-home.srt"
+    ],
+    "status": "draft",
+    "notes": "Manual posting (no API access set up)"
+  },
+  {
+    "date": "2026-12-27T18:00:00+00:00",
+    "platform": "instagram",
+    "type": "reel",
+    "campaign": "New Year sorted",
+    "title": "Reel: 4 checks before you pay a deposit",
+    "hook": "4 checks before you pay any party hire deposit.",
+    "text": "Save this before you book anything for New Year's Eve 📌\n\n1. Inflatables: PIPA tag\n2. Drivers: PHV or PSV licence\n3. Gas: Gas Safe registered\n4. Cancellation terms: read them first\n\nOn HireAnything, providers go through identity, licence and insurance checks, and cancellation terms are on every listing. Link in bio.",
+    "hashtags": [
+      "#HireAnything",
+      "#PartyPlanning",
+      "#NewYearsEve",
+      "#BouncyCastleHire",
+      "#EventPlanning",
+      "#UKEvents"
+    ],
+    "assets": [
+      "examples/sample-campaign/video/four-checks.mp4",
+      "examples/sample-campaign/video/four-checks.srt"
+    ],
+    "status": "draft",
+    "notes": "Manual posting (no API access set up)"
+  },
+  {
+    "date": "2026-12-24T11:00:00+00:00",
+    "platform": "instagram",
+    "type": "poster",
+    "campaign": "New Year sorted",
+    "title": "Poster: Forgot the ride home?",
+    "hook": "Booked the party. Forgot the ride home?",
+    "text": "Booked the party. Forgot the ride home?\n\nOne week to New Year's Eve. Minibuses, coaches and chauffeurs from checked UK operators, with zero surge pricing on passenger transport.\n\nLink in bio.",
+    "hashtags": [
+      "#HireAnything",
+      "#NewYearsEve",
+      "#PartyPlanning",
+      "#MinibusHire",
+      "#UKEvents"
+    ],
+    "assets": [
+      "examples/sample-campaign/posters/nye-ride-home-portrait.png"
+    ],
+    "status": "draft",
+    "notes": "Manual posting (no API access set up)"
+  },
+  {
+    "date": "2026-12-24T16:00:00+00:00",
+    "platform": "facebook",
+    "type": "post",
+    "campaign": "New Year sorted",
+    "title": "Facebook: NYE transport",
+    "hook": "One week until New Year's Eve. Is the ride home sorted?",
+    "text": "One week until New Year's Eve. Is the ride home sorted?\n\nIf you're getting a group home from a party, book the minibus or coach now, not on the night. On HireAnything, passenger transport has zero surge pricing, and operators go through licence and insurance checks.\n\nhttps://hireanything.com/?utm_source=facebook&utm_medium=social&utm_campaign=new-year-sorted\n\nWho's the designated organiser in your family?",
+    "hashtags": [],
+    "assets": [
+      "examples/sample-campaign/posters/nye-ride-home-portrait.png"
+    ],
+    "status": "draft",
+    "notes": "Manual posting (no API access set up)"
+  },
+  {
+    "date": "2026-12-26T15:00:00+00:00",
+    "platform": "youtube",
+    "type": "short",
+    "campaign": "New Year sorted",
+    "title": "New Year's Eve party hire: 4 checks before you pay",
+    "hook": "4 checks before you pay any party hire deposit.",
+    "text": "New Year's Eve party hire: 4 checks before you pay a deposit. PIPA tags on inflatables, PHV or PSV licences for drivers, Gas Safe for anything with gas, and cancellation terms in writing.\nBrowse checked UK providers: https://hireanything.com/?utm_source=youtube&utm_medium=social&utm_campaign=new-year-sorted\n#Shorts #NewYearsEve #PartyPlanning",
+    "hashtags": [
+      "#Shorts",
+      "#NewYearsEve",
+      "#PartyPlanning"
+    ],
+    "assets": [
+      "examples/sample-campaign/video/four-checks.mp4",
+      "examples/sample-campaign/video/four-checks.srt",
+      "examples/sample-campaign/posters/four-checks-thumb.png"
+    ],
+    "status": "draft",
+    "notes": "Manual posting (no API access set up)"
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "size": "story",
+  "fps": 30,
+  "scenes": [
+    { "template": "photo", "photo": "photos/live-performance.jpg", "eyebrow": "31 December", "headline": "The party's *booked.*", "duration": 3, "say": "The party's booked." },
+    { "template": "photo", "photo": "photos/business-travel.jpg", "headline": "The ride home? *Not yet.*", "duration": 3.5, "say": "The ride home? Not yet." },
+    { "template": "bold", "eyebrow": "On HireAnything", "headline": "Minibuses, coaches and chauffeurs from *checked UK operators.*", "duration": 4, "say": "Minibuses, coaches and chauffeurs, from checked UK operators." },
+    { "template": "bold", "headline": "*Zero surge pricing* on passenger transport. Always.", "duration": 3.5, "say": "And zero surge pricing. Always." },
+    { "template": "end", "headline": "Need it? *Hire it.*", "cta": "Book on HireAnything", "duration": 3.5, "say": "Need it? Hire it." }
+  ],
+  "out": "ride-home.mp4"
+}

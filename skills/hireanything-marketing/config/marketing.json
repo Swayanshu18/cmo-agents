@@ -1,0 +1,29 @@
+{
+  "brand": "HireAnything",
+  "website": "https://hireanything.com/",
+  "timezone": "Europe/London",
+  "mode": "approval",
+  "platforms": {
+    "x":         { "publish": "x-agent", "how": "mkt to-x ID, then approve in the X agent", "needs": "Sign in with X in the X agent app" },
+    "threads":   { "publish": "manual", "why": "No Meta developer app or Threads API access set up" },
+    "instagram": { "publish": "manual", "why": "No Meta developer app, Instagram business account link or app review" },
+    "facebook":  { "publish": "manual", "why": "No Meta developer app or Page access token" },
+    "linkedin":  { "publish": "manual", "why": "No approved LinkedIn developer app" },
+    "youtube":   { "publish": "manual", "why": "No Google Cloud project with YouTube Data API OAuth" }
+  },
+  "media": {
+    "posters": "mkt poster (works now, free)",
+    "video": "mkt video (works now, free; needs ffmpeg)",
+    "ai_images_and_clips": "mkt imagine (needs XAI_API_KEY in .env, billed by xAI; ask before using)"
+  },
+  "limits": { "max_x_posts_per_day": 2, "quiet_days": ["12-25"] },
+  "autonomous": {
+    "enabled": false,
+    "platforms": ["x"],
+    "windows": ["08:00-09:30", "12:00-13:30", "17:30-19:30"],
+    "max_per_day": 1,
+    "allowed_types": ["tip", "checklist", "question", "evergreen how-to"],
+    "never": ["announcements", "prices or offers", "competitors", "news or tragedies", "politics", "replies to people"]
+  },
+  "utm": "?utm_source={platform}&utm_medium=social&utm_campaign={campaign}"
+}
