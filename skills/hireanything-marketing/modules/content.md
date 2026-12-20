@@ -24,11 +24,11 @@ Better hooks:
 
 ## X
 
-- Single posts up to 280 characters unless the X agent says the account has Premium. Threads: 4 to 7 posts, numbered "2/", first post works alone.
+- Single posts up to 280 characters unless `config/marketing.json` has `"x_premium": true`. Threads: 4 to 7 posts, numbered "2/", first post works alone.
 - Types: tip, mini checklist, opinion, myth vs fact, question, poll (write the 2 to 4 options), meme text, founder-style lesson, trend reply, launch.
 - Links: a link cuts reach and, through the X API, costs more. Put the link in the last post of a thread or in a reply.
 - Hashtags: zero or one. Never more than two.
-- X posts go to the X agent: `mkt to-x ID` after I approve (modules\publishing.md). The X agent checks length, repeats and unproven numbers.
+- Save every X post with `mkt post --platform x` or `mkt thread --platform x` (thread parts separated by a line of `---`). It checks X's character count, unproven numbers, AI-sounding phrases and media; `mkt to-x ID` shows the checks again. Publishing: modules/publishing.md.
 
 ## Threads
 
@@ -40,10 +40,10 @@ Better hooks:
 
 - **Reels** (9:16, 15 to 45 s). For each: hook (first 1 to 3 s, on-screen text and spoken), scene list with timings, voiceover script,
   on-screen text per scene, visual direction (which photo or clip), music mood (from the Instagram library at posting time; we do not
-  ship music), caption, CTA, hashtags. Make the video with `mkt video` (modules\video.md).
+  ship music), caption, CTA, hashtags. Make the video with `mkt video` (modules/video.md).
 - **Carousels** (1080x1350, 5 to 8 slides): slide 1 is a headline that promises something specific, one point per slide, last slide is the CTA.
   Make each slide with `mkt poster` (template `checklist` or `bold`, size `portrait`).
-- **Single image or poster**: modules\posters.md. **Stories** (1080x1920): one message, a poll or question sticker idea.
+- **Single image or poster**: modules/posters.md. **Stories** (1080x1920): one message, a poll or question sticker idea.
 - Caption: first line is the hook (it is cut off after about 125 characters), then value, then CTA "Link in bio" (no clickable links in captions).
 - Alt text for every image.
 

@@ -1,189 +1,165 @@
 # HireAnything marketing skill for Grok Bot
 
-This skill turns Grok Bot into a marketing team for [HireAnything](https://hireanything.com/). It can:
+This skill turns Grok Bot into a marketing team for [HireAnything](https://hireanything.com/). It runs entirely on **Grok Bot's cloud computer**:
+no server, no `npm start`, no app on your PC. Open Grok Bot, give it a marketing request, sign in to your social accounts once, and it does the rest,
+asking you before anything is published.
 
-- research what is trending now, and say where each trend comes from;
+It can:
+
+- research what is trending now, with the source of each trend;
 - write separate posts for X, Threads, Instagram, LinkedIn, Facebook and YouTube;
-- make posters and short videos on your computer;
-- plan campaigns in a content calendar;
-- send X posts to the X agent, where you approve them;
-- learn from real post numbers.
-
-Nothing is published until you approve it.
+- make posters and short videos, and AI images or clips with Grok Imagine;
+- show you a preview, ask **when** to publish (in your time, Asia/Kolkata), and wait for your yes;
+- publish now, or schedule so it publishes while your PC is off;
+- read back real post numbers and learn what works.
 
 ![Sample poster](examples/sample-campaign/posters/nye-ride-home-x.png)
 
 ## How it works
 
 ```
-Grok Bot (chat, X search, writing)
-   │  runs commands on your computer, asking you before each one
-   ▼
-mkt.mjs        trends · posters · videos · calendar · numbers · Grok Imagine
-x-agent.mjs    the X agent app: drafts → your approval → posted on X
+You ── chat ──> Grok Bot
+                  │  (its cloud computer: Debian Linux, /workspace, a browser, shell)
+                  ▼
+        /workspace/cmo-agents/bin/mkt
+          research · trends · competitors
+          post · thread · hashtags · drafts           (checks every word before saving)
+          poster · video · imagine                     (Chromium + ffmpeg on the cloud computer)
+          approve · publish · schedule · due           (approval fingerprint, no repeats)
+          x login · metrics · report
+                  │
+      ┌───────────┴─────────────┐
+      ▼                         ▼
+  X API (optional)       Grok Bot's cloud browser
+  posts, media,          X, Threads, Instagram, LinkedIn,
+  numbers                Facebook, YouTube, signed in once
+                  ▲
+                  │ every 15 minutes, in the cloud
+      Grok Bot routine "HireAnything publisher": bin/mkt due
 ```
-
-Grok Bot does the thinking and writing. The tools on your computer make the media and keep the records.
-Grok Bot's own connectors run on xAI's servers and cannot reach your computer, so it uses these tools through its desktop app.
 
 ## Where everything is
 
 | Path (inside the repo) | What it is |
 |---|---|
 | [`SKILL.md`](SKILL.md) | **The skill.** Grok Bot loads this file. |
-| [`modules/`](modules) | Detailed steps for each kind of work: [research](modules/research.md), [content](modules/content.md), [hashtags and SEO](modules/hashtags-seo.md), [posters](modules/posters.md), [video](modules/video.md), [campaigns](modules/campaigns.md), [publishing](modules/publishing.md), [analytics](modules/analytics.md), [brand](modules/brand.md) |
+| [`modules/`](modules) | Steps for each kind of work: [research](modules/research.md), [content](modules/content.md), [hashtags and SEO](modules/hashtags-seo.md), [posters](modules/posters.md), [video](modules/video.md), [campaigns](modules/campaigns.md), [**publishing and scheduling**](modules/publishing.md), [analytics](modules/analytics.md), [brand](modules/brand.md) |
 | [`knowledge/brand.md`](knowledge/brand.md) | Facts about HireAnything with their sources, what we must not claim, voice, personas, colours |
 | [`knowledge/competitors.md`](knowledge/competitors.md) | Which competitors to research and what to record |
-| [`config/marketing.json`](config/marketing.json) | Approval or autonomous mode, how each platform is published, limits |
+| [`config/marketing.json`](config/marketing.json) | Time zones, approval or autonomous mode, how each platform is published, limits |
 | [`examples/commands.md`](examples/commands.md) | Common requests and the steps for each |
-| [`examples/sample-campaign/`](examples/sample-campaign) | A finished campaign: [campaign.md](examples/sample-campaign/campaign.md), 12 posts, 6 posters, 2 videos, a 7-day calendar |
+| [`examples/sample-campaign/`](examples/sample-campaign) | A finished campaign: 12 posts, 6 posters, 2 videos, a 7-day calendar |
 | [`assets/`](assets) | HireAnything's logo, its own photos from the website, and the Manrope font |
-| [`../../bin/mkt.mjs`](../../bin/mkt.mjs) | The marketing command line |
-| [`../../src/marketing/`](../../src/marketing) | Its code: `trends.js`, `render.js` (posters and video), `imagine.js` (Grok Imagine), `plan.js` (calendar and numbers) |
-| `../../marketing-output/` | Created on first use: your calendar, numbers, saved trends and campaigns. It is not in git. |
+| [`../../bin/mkt`](../../bin/mkt) | The command Grok Bot runs (Linux). It reinstalls Node and packages by itself after a computer update. |
+| [`../../scripts/cloud-setup.sh`](../../scripts/cloud-setup.sh) | Installs Node 22, the packages, Chromium and ffmpeg on the cloud computer, each checked against its official checksum |
+| [`../../src/marketing/`](../../src/marketing) | The code: `publish.js` (approval, publishing, scheduling), `x.js` (X API), `when.js` (times), `trends.js`, `render.js`, `imagine.js`, `plan.js` |
+| `../../marketing-output/` | Created on first use: calendar, numbers, research, campaigns. Not in git. |
+| `~/.config/hireanything-mkt/` | On the cloud computer: the X sign-in token and the routine heartbeat. Not in git. |
 
-## Setup
+## Setup (once)
 
-### 1. What you need on your computer
+You need Grok Bot (with its cloud computer). Nothing is installed on your PC.
 
-| Need | Why | Check it |
-|---|---|---|
-| [Node.js](https://nodejs.org/) 20 or newer | runs the tools | `node -v` |
-| Google Chrome or Microsoft Edge | draws posters and video frames | already installed on most PCs |
-| [ffmpeg](https://www.gyan.dev/ffmpeg/builds/) on PATH | turns the frames into an MP4 | `ffmpeg -version` |
-| Grok Bot desktop app | runs the skill | comes with X Premium or a higher plan |
+### 1. Put the code on the cloud computer
 
-If Chrome or ffmpeg is installed somewhere unusual, add its full path to `.env` as `CMO_BROWSER=...` or `CMO_FFMPEG=...`.
+Start a chat with Grok Bot and send:
 
-### 2. Get the code
+> On your cloud computer, run: `git clone https://github.com/Swayanshu18/cmo-agents.git /workspace/cmo-agents && cd /workspace/cmo-agents && bash scripts/cloud-setup.sh`. Then run `bin/mkt trends --limit 5` and show me the answer.
 
-```powershell
-git clone https://github.com/Swayanshu18/cmo-agents.git D:\marketing-agents\cmo-agents
-```
+The setup takes a few minutes the first time. It installs only what is missing, so it is safe to run again.
 
-```powershell
-cd D:\marketing-agents\cmo-agents
-```
+### 2. Save the skill
 
-```powershell
-npm install
-```
+> Save a skill called "HireAnything marketing" from /workspace/cmo-agents/skills/hireanything-marketing/SKILL.md on your cloud computer. It refers to the other files in that folder; read them from there when the skill needs them.
 
-```powershell
-Copy-Item .env.example .env
-```
+### 3. Sign in to your social accounts, once
 
-Open `.env` and add a Gemini or Claude key (the X agent needs one to write drafts). Never paste keys into a chat.
+> Use the HireAnything marketing skill. Check which of X, Instagram, LinkedIn, Threads, Facebook and YouTube are signed in on your browser, and open the sign-in page for the ones that are not.
 
-**Cloned to a different folder?** `SKILL.md` uses `D:\marketing-agents\cmo-agents`. Change it to your folder (run this inside the repo):
+Grok Bot uses a login saved in **Settings → Vault** if you have one; otherwise it hands you the computer and you sign in yourself (passwords, codes and checks are yours to type).
+Sign-ins stay on the cloud computer. **Never paste a password or code into the chat.**
 
-```powershell
-$f = (Resolve-Path skills\hireanything-marketing\SKILL.md).Path; [IO.File]::WriteAllText($f, [IO.File]::ReadAllText($f).Replace('D:\marketing-agents\cmo-agents', (Get-Location).Path))
-```
+### 4. Turn on the publisher (for scheduled posts)
 
-### 3. Start the X agent app
+> Create a routine called "HireAnything publisher" that runs every 15 minutes with this instruction: In /workspace/cmo-agents run: bin/mkt due. It publishes only approved posts whose time has come. If its answer lists browser_tasks, do each one in the browser exactly as written, then run the "after" command it gives. If anything fails or asks for a person, report it in this chat and stop. Never post anything the command did not list.
 
-```powershell
-npm start
-```
+Open the routine (click the Bot's name → **Details**), check **When to run**, and press **Test**. Then ask: "run bin/mkt routine". It should say `"running": true`.
+Routines run in xAI's cloud while your laptop is closed.
 
-Open http://localhost:4310. The first time, enter the website `https://hireanything.com/` so it learns the brand.
-To post on X, open **Settings** in the app and use **Sign in with X**. Try a spare X account first.
-Leave this window open while you work with Grok Bot and while posts are scheduled.
+### 5. Optional: post on X through the API
 
-### 4. Check the tools work
+The browser route works without this. The API route adds reliable unattended posting, video upload, and real numbers. X charges API credits for it.
 
-In a second terminal, inside the repo:
+1. At [developer.x.com](https://developer.x.com/), in your app's **User authentication settings**: OAuth 2.0, **Read and write**, Type of App **Native App**,
+   Callback URI `http://127.0.0.1:4310/x/callback` (already there if you used the X agent app).
+2. Tell Grok Bot your **Client ID** (an identifier, not a password): "Run bin/mkt x setup --client-id <ID>, then bin/mkt x login and open the address in your browser."
+3. Sign in to X in the cloud browser and press **Authorize**. The next page fails to load: that is expected, nothing listens on 127.0.0.1.
+   Grok Bot copies that address and runs `bin/mkt x login --finish "<address>"`. Check with `bin/mkt x status`.
 
-```powershell
-node bin/mkt.mjs trends --limit 5
-```
+If your app is the "Web App" type, it also needs `X_CLIENT_SECRET`: give it through Grok Bot's **secure secret card** as that environment variable, never in chat.
 
-```powershell
-node bin/x-agent.mjs overview
-```
+### 6. Optional: AI images and clips (Grok Imagine)
 
-```powershell
-node bin/mkt.mjs poster skills/hireanything-marketing/examples/sample-campaign/posters/posters.json
-```
+Posters and videos use HireAnything's own photos and work free. For AI backgrounds and clips, create a key at [console.x.ai](https://console.x.ai/) and give it
+through the **secure secret card** as `XAI_API_KEY`. xAI bills per image and per second of video, so the skill asks before generating.
 
-The first command prints live trends, the second prints the business and X account, and the third redraws the six sample posters.
+### 7. Permissions
 
-### 5. Set up Grok Bot
+In Grok Bot **Settings → Permissions**, add an **Ask first** rule: `Any mkt command that approves, publishes or schedules`.
 
-1. Open **Settings** (Ctrl + , ) → **Permissions**.
-2. Under **This computer**, set **Open files and run tasks here** to **Ask every time**.
-3. Under **Ask first**, add this rule and press ✓:
-   `Any x-agent command that approves, schedules or posts`
-4. Do **not** add the X agent under **Never ask**.
+## Using it
 
-### 6. Save the skill in Grok Bot
+> Research today's UK trends that fit HireAnything and write 3 X posts with a poster for the best one.
 
-Start a new chat and send:
+Grok Bot researches, writes, draws, shows you the preview, and asks **"When would you like me to publish this?"** Answer in your own words:
 
-> Save a skill called "HireAnything marketing" from the file D:\marketing-agents\cmo-agents\skills\hireanything-marketing\SKILL.md on my computer. It refers to the other files in that folder (modules, knowledge, config, examples); read them from my computer when the skill needs them. Run all its commands on my local computer, not your cloud computer.
-
-Grok Bot asks before it reads the file. Check the path, then click **Allow**.
-
-### 7. First tries
-
-These are safe to try. Nothing gets posted.
-
-> Use the HireAnything marketing skill: run mkt trends, search X for today's UK hiring topics, and suggest 3 X posts with the source and date of each trend. Don't publish anything.
-
-> Make a square poster for the best one with mkt poster and show it to me.
-
-> Make a 15-second Reel about it with mkt video.
-
-Before each command, Grok Bot shows it and asks you. Allow only commands that run `mkt.mjs` or `x-agent.mjs`.
-
-### 8. Posting on X
-
-When you like a post, say for example: "Post 2 is approved, send it to the X agent and schedule it for tomorrow 12:30."
-Grok Bot runs `mkt to-x`, then `x-agent approve` and `x-agent schedule`. Your **Ask first** rule asks you again before the approve step.
-You can also approve the post in the X agent app (Drafts).
-
-## Optional: AI images and clips (Grok Imagine)
-
-Without this, posters and videos use HireAnything's photos. They work now and cost nothing.
-For AI backgrounds and video clips, create a key at [console.x.ai](https://console.x.ai/) and add `XAI_API_KEY=...` to `.env` yourself.
-xAI bills for every image and every second of video, so the skill asks before it generates anything.
-
-## Using it without Grok Bot
-
-Every tool works from a terminal. Run `node bin/mkt.mjs` or `node bin/x-agent.mjs` with no arguments to see its commands.
-Any AI app that can run commands on your computer can follow `SKILL.md`. Claude Code can also connect to the X agent directly:
-`claude mcp add --transport http x-agent http://127.0.0.1:4310/mcp`.
-
-## What it can and cannot do today
-
-| Works now | Not yet |
+| You say | What happens |
 |---|---|
-| Live trends from Google Trends UK, BBC Business, Product Hunt and Hacker News. Grok Bot adds X search. | Reddit blocks automated reading. Grok Bot can read it in its browser. |
-| Posters in every platform size, with exact text, the real logo and the URL | |
-| 9:16 and 16:9 MP4 videos with subtitles (.srt) | AI video only with `XAI_API_KEY`. No music included: add it in the app when you post. |
-| Posting and scheduling on X through the X agent, after approval | Threads, Instagram, Facebook, LinkedIn and YouTube have no API access set up. The skill prepares the files and you post them. |
-| A calendar, and numbers you enter, with a report on what worked | No automatic numbers from platforms other than X |
+| "Now" | It asks for a final yes, then posts and gives you the link |
+| "After 30 minutes", "today at 6 PM", "tomorrow at 10 AM", "Monday at 9 AM", "24 Dec at 7 PM" | It reads the exact date back in IST (and UK time), asks for your yes, then schedules |
+| "Every day at 7 PM" | One approved post per day, each on its own day |
+| "This campaign over the next 7 days" | It gives each post a date, shows you the week, then schedules each one you approve |
 
-Grok Bot reaches your computer only while its desktop app is open and the computer is on. Grok **routines** run in xAI's cloud,
-so they cannot use these tools. Do not put this skill in a routine.
+Scheduled posts are published by X's own scheduler (when the browser composer offers it) or by the publisher routine. Grok Bot tells you which, and only calls a post
+scheduled when one of those holds it.
+
+## Commands
+
+`bin/mkt` with no arguments lists them all. The main ones:
+
+| Area | Commands |
+|---|---|
+| Research | `mkt research [--topic WORD]` · `mkt trends` · `mkt competitors` · `mkt competitors note "Name" "finding" --source URL` |
+| Content | `mkt post --platform P --text "..."` · `mkt thread --platform x --part "..." --part "..."` · `mkt hashtags "text" --platform P` · `mkt drafts` · `mkt campaign add FILE` · `mkt campaign "Name"` · `mkt calendar ...` |
+| Media | `mkt poster SPEC.json` · `mkt video SPEC.json` · `mkt imagine image\|video "prompt" --out F` |
+| Publishing | `mkt approve ID` · `mkt publish ID` · `mkt published ID --url LINK` · `mkt schedule ID "when"` · `mkt schedule ID --at ISO --confirm` · `mkt scheduled ID --on-site` · `mkt due` · `mkt routine` · `mkt check ID` · `mkt to-x ID` |
+| X API | `mkt x setup --client-id ID` · `mkt x login` · `mkt x login --finish "ADDRESS"` · `mkt x status` · `mkt x logout` |
+| Numbers | `mkt metrics ID --source "..." --likes N ...` · `mkt metrics --from-x` · `mkt report` |
+
+## What works and what is limited
+
+| Works | Limited |
+|---|---|
+| Live trends (Google Trends UK, BBC Business, Product Hunt, Hacker News) plus Grok Bot's own X search | Reddit blocks automated reading; Grok Bot can read it in its browser |
+| Posters and 9:16 / 16:9 MP4 videos with subtitles, on the cloud computer | AI clips only with `XAI_API_KEY`. No music is added: pick it in the app when posting |
+| X: posts, threads, images, video, links, numbers through the API; or posting through the cloud browser | The API needs a developer app and credits. Grok Bot's own X access reads only |
+| Threads, Instagram, LinkedIn, Facebook, YouTube through the cloud browser, with exact browser tasks | No API access is set up for them. Browser posting can stop for a site check, and then you take over. Numbers come from the platform's insights, entered with `mkt metrics` |
+| Scheduling through the platform's own scheduler or the 15-minute publisher routine, checked by `mkt routine` | Routine posts go out up to 15 minutes after their time. Posts more than 6 hours late are marked `missed`, not posted |
+| Approval: any change after your yes cancels it; a post with an unclear answer from X is never sent twice | Approval cards inside routines expire after 30 minutes, so everything is approved before it is scheduled |
 
 ## Troubleshooting
 
 | Message | Fix |
 |---|---|
-| `The X agent app is not running` | Run `npm start` in the repo and keep that window open. |
-| `This needs Google Chrome or Microsoft Edge` | Install Chrome, or set `CMO_BROWSER` in `.env` to the path of chrome.exe or msedge.exe. |
-| `ffmpeg is not installed, or not on PATH` | Install ffmpeg and add its `bin` folder to PATH, or set `CMO_FFMPEG` in `.env`. |
-| `File not found: photos/...` | Use a name from `assets/photos`, or a path relative to the spec file. |
-| `Grok Imagine needs XAI_API_KEY` | Expected without a key. Use photos, or add the key (see above). |
-| Grok Bot runs the command on its cloud computer | Tell it: "Run it on my local computer." Check **This computer** in Permissions. |
-| Grok Bot cannot find the skill | **Connect apps** in the sidebar → the connected count → enable it under **Private skills**. |
+| `No Chrome or Chromium found` / `ffmpeg is not installed` | `bash scripts/cloud-setup.sh` (after a computer update or Reset) |
+| `is not approved in its current form` | The text or media changed after approval. Look at the preview again and approve. |
+| `Not persistent yet` / `mkt routine` says not running | Create the routine in step 4, press **Test**, check it is not paused |
+| `may already be on x` (status `uncertain`) | Check the profile. If the post is there: `mkt published ID --url LINK` |
+| `The X sign-in has expired` | `mkt x login` again |
+| `out of API credits` | Top up in the X developer portal, or post through the browser (`mkt publish ID --via browser`) |
+| A site asks for a code or a check | Open the computer from the chat, take control, finish that step, tell Grok Bot to continue |
 
-## Tests
+## On your own PC (optional)
 
-```powershell
-npm test
-```
-
-This runs the tests for the X agent and the marketing tools. The poster and video test needs Chrome and ffmpeg.
+The same tools run on Windows, macOS or Linux for testing: `npm install`, then `node bin/mkt.mjs` (Windows) or `bin/mkt`. Tests: `npm test`.
+The X agent web app (`npm start`) is a separate, optional dashboard; this skill does not use it.

@@ -1,6 +1,6 @@
 # HireAnything: brand knowledge base
 
-Built from the public website on 2026-12-19 by the X agent's site reader, with the page each fact came from.
+Built from the public website on 2026-12-19 by the site reader in this repo (src/core/site.js), with the page each fact came from.
 Refresh it when the site changes (modules/brand.md). **Only the facts below may be stated as facts.** Anything else is either
 general knowledge that is clearly true for anyone ("bank holidays fill up early") or must be checked on the site first.
 

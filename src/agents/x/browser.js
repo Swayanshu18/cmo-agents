@@ -26,11 +26,17 @@ export function findBrowser() {
   const { ProgramFiles: a, 'ProgramFiles(x86)': b, LOCALAPPDATA: c, CMO_BROWSER } = process.env;
   const list = process.platform === 'win32'
     ? [a, b, c].filter(Boolean).flatMap((d) => [path.join(d, 'Google/Chrome/Application/chrome.exe'), path.join(d, 'Microsoft/Edge/Application/msedge.exe')])
-    : ['/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge', '/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/microsoft-edge'];
+    : ['/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge', '/usr/bin/google-chrome', '/usr/bin/google-chrome-stable', '/opt/google/chrome/chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser', '/snap/bin/chromium', '/usr/bin/microsoft-edge', ...playwrightChromes()];
   // The same program every time: a Chrome profile cannot be read by Edge.
   const found = [CMO_BROWSER, ...list.filter((p) => /chrom/i.test(p)), ...list].find((p) => p && fs.existsSync(p));
-  if (!found) throw new UserError('This needs Google Chrome or Microsoft Edge on this computer.');
+  if (!found) throw new UserError(process.platform === 'linux' ? 'No Chrome or Chromium found. Run bash scripts/cloud-setup.sh to install one.' : 'This needs Google Chrome or Microsoft Edge on this computer.');
   return found;
+}
+
+/** Chromium that `npx playwright-core install chromium` put in its cache (the cloud setup does this). */
+function playwrightChromes() {
+  const dir = process.env.PLAYWRIGHT_BROWSERS_PATH || path.join(process.env.HOME || '', '.cache', 'ms-playwright');
+  try { return fs.readdirSync(dir).filter((d) => /^chromium-\d+$/.test(d)).sort().reverse().flatMap((d) => [path.join(dir, d, 'chrome-linux64', 'chrome'), path.join(dir, d, 'chrome-linux', 'chrome')]); } catch { return []; }
 }
 
 let window_ = null; // the sign-in window, while the owner has it open

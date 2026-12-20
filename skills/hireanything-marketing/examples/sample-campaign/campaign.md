@@ -73,7 +73,7 @@ Christmas Day is left empty on purpose. Loaded into the calendar with `mkt calen
 
 ## Publishing
 
-- X (x1, x2, x3): after approval, `mkt to-x ID` puts each into the X agent as a draft; approve and schedule it there.
+- X (x1, x2, x3): after approval, `mkt approve ID`, then `mkt schedule ID --at <time> --confirm`; the publisher routine (or X's own scheduler) posts them. See modules/publishing.md.
 - Threads, Instagram, Facebook, LinkedIn, YouTube: manual. Files and captions are ready here; mark each `manual`, then `published` with its link.
 
 ## Measurement

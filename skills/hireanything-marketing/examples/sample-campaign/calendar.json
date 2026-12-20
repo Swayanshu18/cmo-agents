@@ -12,7 +12,7 @@
       "examples/sample-campaign/posters/nye-ride-home-x.png"
     ],
     "status": "draft",
-    "notes": "After approval: mkt to-x ID"
+    "notes": "After approval: mkt approve ID, then mkt schedule ID --at TIME --confirm"
   },
   {
     "date": "2026-12-23T08:00:00+00:00",
@@ -27,7 +27,7 @@
       "examples/sample-campaign/posters/four-checks-square.png"
     ],
     "status": "draft",
-    "notes": "After approval: mkt to-x ID"
+    "notes": "After approval: mkt approve ID, then mkt schedule ID --at TIME --confirm"
   },
   {
     "date": "2026-12-27T10:00:00+00:00",
@@ -42,7 +42,7 @@
       "examples/sample-campaign/posters/january-sorted-x.png"
     ],
     "status": "draft",
-    "notes": "After approval: mkt to-x ID"
+    "notes": "After approval: mkt approve ID, then mkt schedule ID --at TIME --confirm"
   },
   {
     "date": "2026-12-22T12:00:00+00:00",

@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Runs mkt on Linux or macOS, and prepares the computer first if Node or the packages are missing
+# (Grok Bot's computer removes them on updates). Setup messages go to stderr; answers stay JSON on stdout.
+REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+for t in "${MKT_TOOLS:-}" /workspace/.tools "$HOME/.local/share/hireanything-tools"; do
+  [ -n "$t" ] && [ -f "$t/env.sh" ] && { . "$t/env.sh"; break; }
+done
+major=$(node -p 'process.versions.node.split(".")[0]' 2>/dev/null || echo 0)
+if [ "$major" -lt 20 ] || [ ! -d "$REPO/node_modules/zod" ]; then
+  bash "$REPO/scripts/cloud-setup.sh" || exit 1
+  for t in "${MKT_TOOLS:-}" /workspace/.tools "$HOME/.local/share/hireanything-tools"; do
+    [ -n "$t" ] && [ -f "$t/env.sh" ] && { . "$t/env.sh"; break; }
+  done
+fi
+exec node "$REPO/bin/mkt.mjs" "$@"

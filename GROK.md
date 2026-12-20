@@ -1,5 +1,7 @@
 # X agent: skill for Grok Bot
 
+> This is only for the optional **local X agent app**. The HireAnything marketing skill does not need it: it runs on Grok Bot's cloud computer with no server. See `skills/hireanything-marketing/README.md`.
+
 Paste this into Grok Bot as a skill. Grok Bot's connectors run on xAI's servers and cannot reach
 an app on your computer, so Grok Bot uses the X agent through commands that its desktop app runs
 on your computer. Allow that under **Settings > Computer**. Keep **Ask every time** on, so you see

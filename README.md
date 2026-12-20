@@ -1,4 +1,8 @@
-# X agent
+# CMO agents
+
+Two things live here: the **HireAnything marketing skill** for Grok Bot (runs in the cloud, no server; see below), and the **X agent** web app (a local dashboard, optional).
+
+## X agent (optional local app)
 
 Reads a business website, writes posts for X from facts it can prove, and puts them in a queue. Nothing is posted until you approve it.
 
@@ -37,9 +41,11 @@ While the app runs, it is also an MCP server at `http://127.0.0.1:4310/mcp`. An 
 
 Use `127.0.0.1`, not `localhost`: the app listens only on 127.0.0.1.
 
-## Marketing skill for Grok Bot
+## Marketing skill for Grok Bot (no server)
 
-`skills/hireanything-marketing/` turns Grok Bot into a marketing manager for HireAnything: live trend research, platform-specific posts, posters and videos drawn on this computer, a content calendar, X posts sent to this app for approval, and analytics from real numbers only. Setup and a map of its files are in [its README](skills/hireanything-marketing/README.md). The tools behind it are `node bin/mkt.mjs` (run with no arguments for help). A finished sample campaign with 6 posters and 2 videos is in `skills/hireanything-marketing/examples/sample-campaign/`.
+`skills/hireanything-marketing/` turns Grok Bot into a marketing manager for HireAnything. It runs entirely on Grok Bot's cloud computer, with no server and nothing started on your PC: live trend research, platform-specific posts, posters and videos, a content calendar, publishing through the X API or Grok Bot's cloud browser, scheduling through a Grok Bot routine (`bin/mkt due`) or the platform's own scheduler, approval before anything goes out, and analytics from real numbers only. It does not use the X agent app below.
+
+Setup, commands and limits: [its README](skills/hireanything-marketing/README.md). On the cloud computer: `bash scripts/cloud-setup.sh`, then `bin/mkt` (on Windows: `node bin/mkt.mjs`).
 
 ## Where things are
 

@@ -1,29 +1,95 @@
 {
   "brand": "HireAnything",
   "website": "https://hireanything.com/",
-  "timezone": "Europe/London",
+  "runs_on": "Grok Bot cloud computer: /workspace/cmo-agents, run bin/mkt. No server, no local app.",
+  "timezone": "Asia/Kolkata",
+  "audience_timezone": "Europe/London",
   "mode": "approval",
+  "x_premium": false,
   "platforms": {
-    "x":         { "publish": "x-agent", "how": "mkt to-x ID, then approve in the X agent", "needs": "Sign in with X in the X agent app" },
-    "threads":   { "publish": "manual", "why": "No Meta developer app or Threads API access set up" },
-    "instagram": { "publish": "manual", "why": "No Meta developer app, Instagram business account link or app review" },
-    "facebook":  { "publish": "manual", "why": "No Meta developer app or Page access token" },
-    "linkedin":  { "publish": "manual", "why": "No approved LinkedIn developer app" },
-    "youtube":   { "publish": "manual", "why": "No Google Cloud project with YouTube Data API OAuth" }
+    "x": {
+      "publish": "api or browser",
+      "how": "mkt publish ID: X API when mkt x status shows signed_in, otherwise a browser task in the cloud browser",
+      "needs": "Browser: sign in to x.com once in the cloud browser. API (optional): X developer app with API credits, mkt x setup, mkt x login",
+      "schedule": "publisher routine (mkt due), or X's own scheduler in the browser if the composer offers it"
+    },
+    "threads": {
+      "publish": "browser",
+      "how": "mkt publish ID returns a browser task",
+      "needs": "Sign in to threads.com once in the cloud browser",
+      "api": "not set up: needs a Meta developer app with Threads API access"
+    },
+    "instagram": {
+      "publish": "browser",
+      "how": "mkt publish ID returns a browser task",
+      "needs": "Sign in to instagram.com as the HireAnything account once in the cloud browser",
+      "api": "not set up: needs a Meta developer app, a linked business account and app review"
+    },
+    "facebook": {
+      "publish": "browser",
+      "how": "mkt publish ID returns a browser task",
+      "needs": "Sign in to facebook.com and switch to the HireAnything Page",
+      "api": "not set up: needs a Meta developer app and a Page token"
+    },
+    "linkedin": {
+      "publish": "browser",
+      "how": "mkt publish ID returns a browser task",
+      "needs": "Sign in to linkedin.com once in the cloud browser",
+      "api": "not set up: needs an approved LinkedIn developer app"
+    },
+    "youtube": {
+      "publish": "browser",
+      "how": "mkt publish ID returns a browser task (YouTube Studio upload)",
+      "needs": "Sign in to the HireAnything channel in the cloud browser",
+      "api": "not set up: needs a Google Cloud project with YouTube Data API OAuth"
+    }
+  },
+  "scheduling": {
+    "routine": {
+      "name": "HireAnything publisher",
+      "every": "15 minutes",
+      "runs": "bin/mkt due",
+      "check": "mkt routine"
+    },
+    "late_after_hours": 6,
+    "note": "Approval happens before scheduling. A post is persistent only when the platform holds it or mkt routine shows running: true."
   },
   "media": {
-    "posters": "mkt poster (works now, free)",
-    "video": "mkt video (works now, free; needs ffmpeg)",
-    "ai_images_and_clips": "mkt imagine (needs XAI_API_KEY in .env, billed by xAI; ask before using)"
+    "posters": "mkt poster (free)",
+    "video": "mkt video (free; ffmpeg is installed by scripts/cloud-setup.sh)",
+    "ai_images_and_clips": "mkt imagine (needs XAI_API_KEY from the secure secret card; billed by xAI; ask first)"
   },
-  "limits": { "max_x_posts_per_day": 2, "quiet_days": ["12-25"] },
+  "limits": {
+    "max_x_posts_per_day": 2,
+    "quiet_days": [
+      "12-25"
+    ]
+  },
   "autonomous": {
     "enabled": false,
-    "platforms": ["x"],
-    "windows": ["08:00-09:30", "12:00-13:30", "17:30-19:30"],
+    "platforms": [
+      "x"
+    ],
+    "windows": [
+      "08:00-09:30",
+      "12:00-13:30",
+      "17:30-19:30"
+    ],
     "max_per_day": 1,
-    "allowed_types": ["tip", "checklist", "question", "evergreen how-to"],
-    "never": ["announcements", "prices or offers", "competitors", "news or tragedies", "politics", "replies to people"]
+    "allowed_types": [
+      "tip",
+      "checklist",
+      "question",
+      "evergreen how-to"
+    ],
+    "never": [
+      "announcements",
+      "prices or offers",
+      "competitors",
+      "news or tragedies",
+      "politics",
+      "replies to people"
+    ]
   },
   "utm": "?utm_source={platform}&utm_medium=social&utm_campaign={campaign}"
 }

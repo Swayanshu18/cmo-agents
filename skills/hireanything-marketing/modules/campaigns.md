@@ -7,22 +7,22 @@ community building · provider acquisition (operators listing their services).
 
 ## Plan a campaign
 
-Create `marketing-output\<yyyy-mm-dd>-<short-name>\` and write `campaign.md` with:
+Create `marketing-output/<yyyy-mm-dd>-<short-name>/` and write `campaign.md` with:
 
 1. **Name and one-line idea.**
 2. **Objective** with a measurable signal we can actually see (for example: link clicks from X, profile visits, saves on Instagram).
-3. **Audience**: which persona from `knowledge\brand.md`.
-4. **Why now**: the trends (with sources and dates) and seasonal moments behind it (modules\research.md).
+3. **Audience**: which persona from `knowledge/brand.md`.
+4. **Why now**: the trends (with sources and dates) and seasonal moments behind it (modules/research.md).
 5. **Key messages**: 2 to 3, each backed by a fact from the knowledge base.
 6. **Deliverables** (default for a full campaign): 5 X posts, 3 Threads posts, 3 LinkedIn posts, 3 Instagram Reels, 2 YouTube Shorts,
    2 posters, 1 carousel. Scale down when asked.
-7. **Hashtag set** per platform (modules\hashtags-seo.md).
+7. **Hashtag set** per platform (modules/hashtags-seo.md).
 8. **CTA plan**: what we ask, where the link goes (https://hireanything.com/ or a category page), one ask per post.
 9. **Schedule**: dates and times in UK time with the offset (`+00:00` in winter, `+01:00` in summer). Spread platforms; no more than
    2 X posts a day; nothing on Christmas Day unless I ask.
-10. **Measurement plan**: which numbers we will record and when (modules\analytics.md).
+10. **Measurement plan**: which numbers we will record and when (modules/analytics.md).
 
-Then make the content (modules\content.md), posters and video, and put every post into `posts.json`.
+Then make the content (modules/content.md), posters and video, and put every post into `posts.json`.
 
 ## The calendar
 

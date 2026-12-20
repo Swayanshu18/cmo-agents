@@ -133,7 +133,9 @@ async function openPage(scenes, size, dir) {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'mkt-'));
   const file = path.join(tmp, 'page.html');
   fs.writeFileSync(file, pageHtml(scenes, [w, h], dir));
-  const browser = await chromium.launch({ executablePath: findBrowser(), headless: true, args: ['--allow-file-access-from-files', '--autoplay-policy=no-user-gesture-required'] });
+  const browser = await chromium.launch({ executablePath: findBrowser(), headless: true, args: ['--allow-file-access-from-files', '--autoplay-policy=no-user-gesture-required',
+    // Linux VMs and containers often lack the user namespaces Chrome's sandbox needs. Only our own local pages are opened.
+    ...(process.platform === 'linux' ? ['--no-sandbox', '--disable-dev-shm-usage'] : [])] });
   const page = await browser.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: 1 });
   await page.goto(pathToFileURL(file).href);
   const total = await page.evaluate(() => window.ready);
@@ -182,7 +184,7 @@ export async function renderVideo(spec, dir = process.cwd(), { onProgress } = {}
   let err = '';
   ff.stderr.on('data', (d) => { err += d; });
   const done = new Promise((resolve, reject) => {
-    ff.on('error', (e) => reject(e.code === 'ENOENT' ? new UserError('ffmpeg is not installed, or not on PATH. Install it, or set CMO_FFMPEG to ffmpeg.exe.') : e));
+    ff.on('error', (e) => reject(e.code === 'ENOENT' ? new UserError('ffmpeg is not installed, or not on PATH. On Grok Bot\'s computer run bash scripts/cloud-setup.sh; elsewhere install it, or set CMO_FFMPEG to its full path.') : e));
     ff.on('close', (code) => (code === 0 ? resolve() : reject(new UserError(`ffmpeg could not make the video: ${err.trim().slice(-400)}`))));
   });
   done.catch(() => {});

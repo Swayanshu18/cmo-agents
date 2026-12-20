@@ -9,12 +9,12 @@ Scenes cross-fade, photos slowly zoom, and text slides in. Music and voiceover a
 1. **Concept** from research: one problem, one turn, one CTA. 15 to 30 seconds for Reels and Shorts.
 2. **Script**: hook (0 to 2 s), problem, turn, how HireAnything helps (only real features), CTA. Write the voiceover line for each scene.
 3. **Scenes**: 4 to 7, 2.5 to 5 seconds each. On-screen text is short (it must be read in the time).
-4. **Backgrounds**: pick from `assets\photos`. For scenes no photo covers, and after I agree to the cost, make AI clips:
-   `mkt imagine video "prompt" --ratio 9:16 --seconds 5 --out video\clip-1.mp4` (Grok Imagine, needs `XAI_API_KEY`).
+4. **Backgrounds**: pick from `assets/photos`. For scenes no photo covers, and after I agree to the cost, make AI clips:
+   `mkt imagine video "prompt" --ratio 9:16 --seconds 5 --out video/clip-1.mp4` (Grok Imagine, needs `XAI_API_KEY`).
    Prompts: describe camera, subject, light and motion; no text, logos or signs in the clip; no famous faces.
-5. **Write the spec** (`video\spec.json`) and run `mkt video video\spec.json`. Rendering takes about 5 to 10 seconds per second of video.
+5. **Write the spec** (`video/spec.json`) and run `mkt video video/spec.json`. Rendering takes about 5 to 10 seconds per second of video.
 6. **Watch it** (open the MP4). Check text timing, spelling, that nothing is cut off. Re-render after changes.
-7. **Caption, hashtags, title** per platform (modules\content.md, modules\hashtags-seo.md). Save next to the video.
+7. **Caption, hashtags, title** per platform (modules/content.md, modules/hashtags-seo.md). Save next to the video.
 8. Make **2 or 3 variations** (different hook scene, photo order or length) and say which you would post and why.
 
 ```json
@@ -32,7 +32,7 @@ Scenes cross-fade, photos slowly zoom, and text slides in. Music and voiceover a
 }
 ```
 
-Scene fields are the poster fields (modules\posters.md) plus: `duration` (seconds), `clip` (a video file used as the background instead
+Scene fields are the poster fields (modules/posters.md) plus: `duration` (seconds), `clip` (a video file used as the background instead
 of `photo`), `say` (voiceover line, also used in the subtitles). Top level: `size` (`story` for 9:16, `square`, `portrait`, `x` or `youtube` for 16:9),
 `fps`, `music` and `voiceover` (audio files we have the rights to; optional), `out`.
 

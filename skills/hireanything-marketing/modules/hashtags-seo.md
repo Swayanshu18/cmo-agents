@@ -4,7 +4,7 @@ More hashtags do not mean more reach. A hashtag earns its place only if people w
 
 ## Build the set from research, not memory
 
-1. From research (modules\research.md): which tags appear on recent, well-engaged UK posts about the topic. Check on the platform today.
+1. From research (modules/research.md): which tags appear on recent, well-engaged UK posts about the topic. Check on the platform today.
 2. Mix: broad discovery (1), niche or community (1 to 2), industry (1), brand `#HireAnything` (1), campaign tag if there is a campaign (1).
 3. Drop any tag that is trending for an unrelated reason, is banned or spammy, or belongs to a tragedy or a political topic.
 

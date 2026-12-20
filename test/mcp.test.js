@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { spawn, spawnSync } from 'node:child_process';
+import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -46,17 +46,9 @@ test('the agent works as a connector, with the same rules as the app', { timeout
     assert.equal(added.status, 'draft'); assert.equal(added.topic, 'Spring');
     assert.match((await call('add_draft', { posts: ['x'.repeat(400)] })).data, /Not added/);
 
-    // A campaign's X post goes to the X agent as a draft through mkt to-x.
-    const out = fs.mkdtempSync(path.join(os.tmpdir(), 'mkt-'));
-    fs.writeFileSync(path.join(out, 'calendar.json'), JSON.stringify({ items: [{ id: 'c1', date: '2030-01-01T09:00:00Z', platform: 'x', type: 'thread', title: 'T', text: 'First\n---\nSecond', status: 'approved' }] }));
-    const toX = spawnSync(process.execPath, ['bin/mkt.mjs', 'to-x', 'c1'], { env: { ...process.env, X_AGENT_URL: url, MKT_OUT: out }, encoding: 'utf8' });
-    assert.equal(toX.status, 0, toX.stderr);
-    assert.deepEqual(JSON.parse(toX.stdout).x_agent_draft.posts, ['First', 'Second']);
-    assert.match(JSON.parse(fs.readFileSync(path.join(out, 'calendar.json'), 'utf8')).items[0].notes, /In the X agent as draft/);
-
     // The command line goes through the same connector.
     const cli = await new Promise((resolve) => { const p = spawn(process.execPath, ['bin/x-agent.mjs', 'list', 'all'], { env: { ...process.env, X_AGENT_URL: url } }); let o = ''; p.stdout.on('data', (d) => { o += d; }); p.on('close', () => resolve(JSON.parse(o))); });
-    assert.equal(cli.total, 4);
+    assert.equal(cli.total, 3);
 
     // The web app sees the same posts.
     const state = await (await fetch(`http://127.0.0.1:${port}/api/state`)).json();

@@ -42,7 +42,7 @@ A trending meme format is used only if the format itself is free to use and the 
 
 ## 4. Competitor intelligence
 
-Start from `knowledge\competitors.md`. For each competitor you look at, record: their positioning line, their main content formats,
+Start from `knowledge/competitors.md`. For each competitor you look at, record: their positioning line, their main content formats,
 two or three of their best recent posts (link and date, numbers only as shown publicly), what they never talk about, and the gap for us.
 Never copy their words, designs or videos. Never state their prices or claims without a source link. Never post about them by name.
 
